@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Workshop REST API Tugas</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero__content">
+        <h1>Workshop Mini REST API</h1>
+        <p>
+          Aplikasi ini membantu kamu memahami alur kerja REST API sambil
+          mencoba setiap proses CRUD secara langsung.
+        </p>
+        <a class="cta" href="#playground">Mulai Eksperimen</a>
+      </div>
+      <div class="hero__illustration" aria-hidden="true">
+        <span class="sparkle"></span>
+        <span class="sparkle sparkle--delay"></span>
+        <span class="sparkle sparkle--reverse"></span>
+      </div>
+    </header>
+
+    <main>
+      <section class="section" id="alur">
+        <h2>Alur Pengerjaan Website</h2>
+        <ol class="steps">
+          <li>
+            <h3>1. Bangun API</h3>
+            <p>
+              Buat endpoint Express untuk mengelola daftar tugas dengan metode
+              <strong>GET, POST, PUT, PATCH,</strong> dan <strong>DELETE</strong>.
+            </p>
+          </li>
+          <li>
+            <h3>2. Sambungkan UI</h3>
+            <p>
+              Gunakan <code>fetch</code> pada halaman ini untuk memanggil API dan
+              menampilkan data secara dinamis.
+            </p>
+          </li>
+          <li>
+            <h3>3. Uji Otomatis</h3>
+            <p>
+              Lakukan pengujian API menggunakan <em>curl</em> atau tool lain untuk
+              memastikan seluruh alur CRUD berjalan baik.
+            </p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="section" id="playground">
+        <h2>Playground API</h2>
+        <p>
+          Gunakan panel di bawah untuk menambahkan tugas, mengganti status, atau
+          menghapus tugas sambil memantau respons API.
+        </p>
+
+        <div class="grid">
+          <article class="card">
+            <h3>Tambah Tugas</h3>
+            <form id="form-add" class="form">
+              <label>
+                Judul
+                <input type="text" name="title" placeholder="Contoh: Belajar Docker" required />
+              </label>
+              <label>
+                Deskripsi
+                <textarea name="description" rows="3" placeholder="Catatan singkat"></textarea>
+              </label>
+              <label>
+                Status
+                <select name="status">
+                  <option value="todo">Belum dikerjakan</option>
+                  <option value="in-progress">Sedang berjalan</option>
+                  <option value="done">Selesai</option>
+                </select>
+              </label>
+              <button type="submit">Simpan Tugas</button>
+            </form>
+          </article>
+
+          <article class="card">
+            <h3>Ubah Status</h3>
+            <form id="form-status" class="form">
+              <label>
+                ID Tugas
+                <input type="text" name="id" placeholder="Masukkan ID tugas" required />
+              </label>
+              <label>
+                Status Baru
+                <select name="status" required>
+                  <option value="todo">Belum dikerjakan</option>
+                  <option value="in-progress">Sedang berjalan</option>
+                  <option value="done">Selesai</option>
+                </select>
+              </label>
+              <button type="submit">Perbarui Status</button>
+            </form>
+          </article>
+
+          <article class="card">
+            <h3>Hapus Tugas</h3>
+            <form id="form-delete" class="form">
+              <label>
+                ID Tugas
+                <input type="text" name="id" placeholder="Masukkan ID tugas" required />
+              </label>
+              <button type="submit" class="danger">Hapus</button>
+            </form>
+          </article>
+        </div>
+
+        <section class="section section--list">
+          <header class="section__header">
+            <h3>Daftar Tugas</h3>
+            <button id="refresh" class="ghost">Muat Ulang</button>
+          </header>
+          <div id="task-list" class="task-list" aria-live="polite"></div>
+        </section>
+
+        <section class="section">
+          <h3>Log Respons API</h3>
+          <pre id="log" class="log" aria-live="polite"></pre>
+        </section>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>
+        Dibuat dengan ❤️ menggunakan Node.js dan Express. Gunakan sebagai dasar
+        untuk eksperimen REST API kamu.
+      </p>
+    </footer>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
